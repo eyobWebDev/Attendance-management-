@@ -4,6 +4,7 @@ import {
   notFoundHandler,
   errorHandler
 } from "./middleware/error.middleware.js";
+import attendanceRoutes from "./routes/attendance.routes.js";
 
 const app = express()
 
@@ -23,6 +24,8 @@ app.get("/api/health", (req, res) => {
     timestamp: new Date().toISOString()
   });
 });
+
+app.use("/api/attendance", attendanceRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
